@@ -2,6 +2,11 @@ package org.firstinspires.ftc.teamcode.globals;
 
 import com.pedropathing.math.Pose;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.util.InterpLUT;
+
+import org.firstinspires.ftc.teamcode.subsystems.HoodSubsys;
+import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsys;
+import org.firstinspires.ftc.teamcode.subsystems.TurretSubsys;
 
 public class RobotConstants {
 
@@ -32,7 +37,7 @@ public class RobotConstants {
 
     //turret
     public static final String turretName = "turret";
-    public static final Motor.GoBILDA turretMotType = Motor.GoBILDA.RPM_312;
+    public static final Motor.GoBILDA turretMotType = Motor.GoBILDA.RPM_435;
     public static boolean turretReversed = false;
     public static double turretPCoeff = 0.02, turretDCoeff = 0.0;
     public static double turretTolerance = 1.0;
@@ -50,6 +55,11 @@ public class RobotConstants {
     public static double shooterKV = 0;
 
     public static final double volt = 12.0;
+
+    // subsystems
+    public static HoodSubsys hoodSub;
+    public static ShooterSubsys shooterSub;
+    public static TurretSubsys turretSub;
 
     public static Pose getGoal(Pose robotPose){
         boolean far =  robotPose.y() > goalSwitchY;
@@ -69,5 +79,8 @@ public class RobotConstants {
         return Math.sqrt(dx * dx + dy * dy + goalHeight * goalHeight);
 
     }
+
+
+
 
 }
